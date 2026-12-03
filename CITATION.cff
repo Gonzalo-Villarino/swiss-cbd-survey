@@ -1,0 +1,37 @@
+cff-version: 1.2.0
+message: "If you use these figure scripts, please cite the associated paper below."
+title: "Swiss CBD hemp flower survey: R figure scripts"
+type: software
+license: MIT
+authors:
+  - family-names: "Villarino Pizarro"
+    given-names: "Gonzalo"
+    orcid: "https://orcid.org/0000-0003-2832-6785"
+repository-code: "https://github.com/Gonzalo-Villarino/swiss-cbd-survey"
+preferred-citation:
+  type: article
+  title: "Genome-wide SNP genotyping and chemotype profiling of commercial Swiss CBD hemp flowers"
+  authors:
+    - family-names: "Villarino Pizarro"
+      given-names: "Gonzalo"
+    - family-names: "Schmid"
+      given-names: "Marc W."
+    - family-names: "Galbier"
+      given-names: "Florian"
+    - family-names: "Lach-Falcone"
+      given-names: "Kasia"
+    - family-names: "Goepfert"
+      given-names: "Simon"
+    - family-names: "Carrera"
+      given-names: "Dániel Árpád"
+    - family-names: "George"
+      given-names: "Gavin M."
+    - family-names: "Hoeng"
+      given-names: "Julia"
+    - family-names: "Katsir"
+      given-names: "Leron"
+  journal: "Journal of Cannabis Research"
+  year: 2026
+  date-published: "2026-11-23"
+  doi: "10.1186/s42238-026-00533-6"
+  url: "https://doi.org/10.1186/s42238-026-00533-6"
