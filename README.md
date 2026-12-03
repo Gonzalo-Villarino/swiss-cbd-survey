@@ -1,93 +1,59 @@
+# Swiss CBD hemp flower survey — R figure scripts
+
+R scripts for the cannabinoid figures accompanying a published collaborative study of commercial Swiss CBD hemp flowers.
+
 ## Published paper
 
-**Villarino Pizarro et al. (2026).** [Genome-wide SNP genotyping and chemotype profiling of commercial Swiss CBD hemp flowers](https://doi.org/10.1186/s42238-026-00533-6). *Journal of Cannabis Research*. Published 23 November 2026. DOI: [10.1186/s42238-026-00533-6](https://doi.org/10.1186/s42238-026-00533-6).
+**Villarino Pizarro et al. (2026).** [Genome-wide SNP genotyping and chemotype profiling of commercial Swiss CBD hemp flowers](https://doi.org/10.1186/s42238-026-00533-6). *Journal of Cannabis Research*. Published 23 November 2026.
 
-The scripts below accompany this published study; the earlier working manuscript title is retained in the original documentation.
+[Read the open-access paper and supplementary data](https://doi.org/10.1186/s42238-026-00533-6) · [Citation metadata](CITATION.cff)
 
-# Figures 1–3: Analysis and Visualization Scripts
+## My role and collaboration
 
-This repository includes the R scripts used to generate Figures 1–3 for the manuscript:
+I wrote the manuscript and developed Figures 1–3 and their R analysis/visualization workflows. **Marc W. Schmid performed the genomic analysis.** The paper reports a wider collaboration; its full author list and affiliations are given in the publication.
 
-**"Genetic and chemical survey of Swiss CBD hemp flowers"**
+This repository contains the three R figure scripts listed below. It does not contain the genomic analysis pipeline or the complete analysis behind every figure in the paper.
 
----
+## Start here
 
-# Figure 1 — CBD / THC Multi-Panel Summary (A–D)
-**Script:** `R/Fig1_CBD_THC_2x2.R`
+| Script | Purpose |
+|---|---|
+| [Fig01_GitHub.R](Fig01_GitHub.R) | CBD/THC distributions, ratios, and reference-threshold plots |
+| [Fig02_GitHubR.R](Fig02_GitHubR.R) | Labelled versus measured CBD and paired comparisons |
+| [Fig03_GitHub.R](Fig03_GitHub.R) | CBD–THC correlations and CBD decarboxylation distribution |
 
-A single script builds a **2×2 composite figure** summarizing CBD, THC, CBD:THC ratios, and THC legal categories for the Swiss CBD market.
+### Requirements and inputs
 
-### **Panel A — Total CBD (%)**
-- Violin + boxplot + jittered *white* points  
-- Four reference thresholds:
-  - **EU anchor:** 6%
-  - **Empirical P80:** ~15.4%
-  - **Empirical P90:** ~17.4%
-  - **Swiss anchor:** 20%
-- Threshold labels printed *above* the plot (no legend)
+Use R with the packages imported by the scripts: `readxl`, `dplyr`, `tidyr`, `ggplot2`, `scales`, `readr`, `stringr`, `patchwork`, `janitor`, `broom`, `ggrepel`, and `tibble`.
 
-### **Panel B — Total THC (%)**
-- Violin + boxplot + jitter (filled red)  
-- **Dotted line at 1.0% THC**  
-- Annotation: `n = X/Y (Z%) ≥ 1%`
+The Excel inputs are **not bundled in this repository**. Each script currently contains a local input path that you must replace with your own compatible workbook. The publication's supplementary Excel files (Supplementary Materials 4–10) contain published data; their layout must be checked against each script's expected columns before use.
 
-### **Panel C — CBD:THC ratio (log10 scale)**
-- Violin + jitter  
-- Dotted reference lines at **20:1** and **30:1**  
-- Annotation reporting % of samples ≥20:1
+1. Install the required R packages.
+2. Inspect the chosen script's input-reading section and supply the expected Excel workbook.
+3. Replace `data_file` (Figures 1–2) or `data_path` (Figure 3).
+4. Run the chosen script in R/RStudio or with `Rscript`.
 
-### **Panel D — THC distribution vs Swiss legal cutoffs**
-- Binned THC categories:
-  - ≤0.3%
-  - 0.3–<0.5%
-  - 0.5–<1.0%  
-- % labels above bars
+Figures 1 and 3 save image/PDF outputs. Figure 2 displays the plot and prints statistical comparisons; its PNG export line is commented out and can be enabled.
 
-**Outputs:**  
-`Fig01_CBD_THC_Ratio_THCgroups.png`  
-`Fig01_CBD_THC_Ratio_THCgroups.pdf`
+The sections below describe the existing scripts. Reference lines and numerical annotations are part of those scripts; use the published article for the study's final interpretation.
 
----
+## Outputs at a glance
 
-# Figure 2 — Vendor CBD Claims vs Measured CBD
-**Script:** `R/Fig2_CBD_Vendor_vs_Measured.R`
+| Script | Outputs and interpretation |
+|---|---|
+| `Fig01_GitHub.R` | Saves `Fig01_CBD_THC_Ratio_THCgroups.png` and `.pdf` in the current R working directory. Shows CBD/THC distributions, CBD:THC ratios and concentration bins. |
+| `Fig02_GitHubR.R` | Displays labelled versus measured CBD; prints paired t-test and Wilcoxon summaries. PNG export is optional (commented out). |
+| `Fig03_GitHub.R` | Saves `Composite_THCvsCBD__CBD_Decarb.png` and `.pdf` in `outputs_fig02b/` beside the input workbook. This folder name is retained from the original workflow. |
 
-This script compares **vendor-declared CBD%** vs **lab-measured CBD%**:
+### Reading the existing plots
 
-- Green bars = vendor claim  
-- Red-outlined bars = measured CBD  
-- `*` marks samples missing vendor information  
-- Automatically extracts appropriate columns from the Excel sheet  
-- Computes:
-  - Mean difference
-  - Standard deviation
-  - Paired t-test
-  - Wilcoxon signed-rank test
+- Figure 1 computes the 80th and 90th CBD percentiles from its input. Its 6% and 20% CBD reference lines are analytical anchors in the original script, not legal CBD limits.
+- Figure 1's THC bins are descriptive concentration categories; they should not all be interpreted as separate Swiss legal limits. Consult the paper for regulatory context.
+- Figure 2 attempts to identify label and measured-CBD columns from their names; verify the matches before interpreting results.
+- Figure 3 fits a linear regression of THC on CBD, reports its R² and regression p-value, and separately computes Spearman rank correlation. Its decarboxylation-percentage helper uses a magnitude heuristic; check the input units.
 
-**Optional output (if activated):**  
-`Fig2_CBD_only_vendor_vs_measured.png`
+## Scope and reuse
 
----
+The repository preserves figure-script examples, not a one-command reproduction package for every published result. No genomic pipeline or raw private inputs are included. The scripts have not been rerun as part of this documentation update.
 
-# Figure 3 — THC vs CBD Correlation + Decarboxylation Ratio
-**Script:** `R/Fig3_THC_vs_CBD_and_Decarb.R`
-
-Generates two panels:
-
-### **(A) THC vs CBD correlation**
-- Pearson regression (R², p-value)
-- Spearman correlation (ρ, p-value)
-- Outlier labeling for extreme combinations
-- Regression line with 95% confidence interval
-
-### **(B) Histogram of CBD decarboxylation ratios**
-- Automatically detects whether ratios are % or decimals  
-- Clean histogram + density overlay showing distribution of CBD decarb ratios
-
-**Outputs saved beneath:**  
-`outputs_fig02b/`
-
----
-
-
-
+The code is distributed under the existing [MIT license](LICENSE). Please cite the published paper when using these scripts; GitHub's **Cite this repository** control uses [CITATION.cff](CITATION.cff).
