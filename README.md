@@ -1,3 +1,9 @@
+## Published paper
+
+**Villarino Pizarro et al. (2026).** [Genome-wide SNP genotyping and chemotype profiling of commercial Swiss CBD hemp flowers](https://doi.org/10.1186/s42238-026-00533-6). *Journal of Cannabis Research*. Published 23 November 2026. DOI: [10.1186/s42238-026-00533-6](https://doi.org/10.1186/s42238-026-00533-6).
+
+The scripts below accompany this published study; the earlier working manuscript title is retained in the original documentation.
+
 # Figures 1–3: Analysis and Visualization Scripts
 
 This repository includes the R scripts used to generate Figures 1–3 for the manuscript:
